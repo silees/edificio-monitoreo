@@ -1,0 +1,239 @@
+:root {
+    --bg-main: #f4f6f9;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --border-color: #e2e8f0;
+    
+    /* Estados dinámicos */
+    --color-al-dia: #2e7d32;
+    --color-pendiente: #d4a373;
+    --color-deuda: #c62828;
+    
+    --primary-blue: #0d6efd;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-color);
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.header-title h1 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.header-title p {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+}
+
+/* Dashboard Layout */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 20px;
+}
+
+.matrix-section, .detail-section {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+/* Badges de Estado */
+.legend {
+    display: flex;
+    gap: 10px;
+}
+
+.badge {
+    padding: 4px 12px;
+    border-radius: 4px;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.al-dia { background-color: var(--color-al-dia); }
+.monto-pendiente { background-color: var(--color-pendiente); }
+.con-deuda { background-color: var(--color-deuda); }
+
+/* Matriz de Edificio */
+.grid-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.floor-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.floor-label {
+    width: 60px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.apartments {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+}
+
+.apt-btn {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+.apt-btn:hover {
+    transform: scale(1.03);
+    opacity: 0.9;
+}
+
+/* Detalles Card */
+.card-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.placeholder-text {
+    color: #888;
+    text-align: center;
+    padding: 4px 0;
+}
+
+/* Desglose de Cuenta */
+.dept-info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.dept-info-header h4 {
+    font-size: 1.4rem;
+    color: var(--primary-blue);
+}
+
+.tenant-name {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.breakdown-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.breakdown-table td {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.95rem;
+}
+
+.breakdown-table td:last-child {
+    text-align: right;
+    font-weight: 500;
+}
+
+.total-row {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #111;
+}
+
+.total-row td:last-child {
+    color: var(--color-deuda);
+}
+
+/* Acciones de Pago y QR */
+.qr-container {
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    border: 1px dashed var(--border-color);
+    border-radius: 6px;
+}
+
+.qr-image {
+    width: 150px;
+    height: 150px;
+    background: #ccc; /* Reemplazar con imagen real o generador de QR */
+    margin: 10px auto;
+}
+
+.file-upload-box {
+    margin-top: 15px;
+}
+
+.file-input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
